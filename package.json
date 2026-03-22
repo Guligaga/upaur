@@ -1,0 +1,14 @@
+{
+  "name": "upaur",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "frontend:i": "cd frontend && npm i",
+    "frontend:dev": "cd frontend && npm run dev",
+    "backend:i": "cd backend && npm i",
+    "backend:dev": "cd backend && npm run dev",
+    "backend:db-studio": "cd backend && npm run db:studio"
+  }
+}
