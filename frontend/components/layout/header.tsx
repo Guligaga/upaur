@@ -13,10 +13,10 @@ import Link from 'next/link';
 export const Header: React.FC = () => {
   const itemRenderer = (item: any) => {
     return (
-      <Link href={item.href || ''} className="flex align-items-center p-menuitem-link">
+      <Link href={item.href || ''} className="flex items-center p-menuitem-link">
         <span>{item.icon}</span>
         <span className="mx-2">{item.label}</span>
-        {item.badge && <Badge className="ml-auto" value={item.badge} />}
+        {item.badge && <Badge className="ml-auto !bg-primary" value={item.badge} />}
         {item.shortcut && (
           <span className="ml-auto border-1 surface-border border-round surface-100 text-xs p-1">
             {item.shortcut}
@@ -99,13 +99,13 @@ export const Header: React.FC = () => {
   ] as MenuItem[];
 
   const start = (
-    <div className="flex align-items-center p-2 mr-4 rounded-xl shadow-sm size-12">
+    <div className="flex items-center p-2 mr-4 rounded-xl shadow-sm bg-slate-100/50 size-12">
       <AppLogo palette={['#33333320', '#33333350', '#333333']} />
     </div>
   );
 
   const end = (
-    <div className="flex align-items-center gap-2">
+    <div className="flex items-center gap-4">
       <InputText
         placeholder="Search"
         type="text"
@@ -119,8 +119,8 @@ export const Header: React.FC = () => {
   );
 
   return (
-    <div className="card">
-      <Menubar model={items} start={start} end={end} />
+    <div className="card px-4">
+      <Menubar model={items} start={start} end={end} className="!bg-transparent !shadow-none !border-none" />
     </div>
   );
 };

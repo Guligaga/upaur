@@ -2,7 +2,6 @@ import { Request, Response } from 'express';
 import * as service from './posts.service';
 
 export const getPosts = async (req: Request, res: Response) => {
-  console.log('getPosts CONTROLLER');
   const data = await service.getPosts();
   res.status(200).json(data);
 };

@@ -26,7 +26,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased !bg-cover !bg-center min-h-screen`}
+        style={{ backgroundImage: "url('/bg-image.jpg') !important" }}
       >
         <PrimeProvider>{children}</PrimeProvider>
       </body>

@@ -2,9 +2,12 @@ import { prisma } from '@/prisma';
 import { PostCreateInput, PostUpdateInput } from '@prisma-client/models';
 
 export const getPosts = async () => {
-  const posts = await prisma.post.findMany();
-  console.log('getPosts SERVICE', posts);
-  return posts;
+  return prisma.post.findMany({
+    include: {
+      user: { select: { name: true, email: true } },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
 };
 
 export const createPost = async (post: PostCreateInput) => {
